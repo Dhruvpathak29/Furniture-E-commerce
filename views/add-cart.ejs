@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+        <link rel="stylesheet" href="/stylesheets/font-awesome-4.7.0/css/font-awesome.min.css">
+        <link rel="stylesheet" href="stylesheets/shop.css">
+        <link rel="stylesheet" href="stylesheets/home.css">
+
+    <title>Document</title>
+</head>
+<body>
+     <section class="top-section">
+
+        <!-- NAVBAR -->
+        <div class="navbar">
+            <div class="logo">Furni.</div>
+
+            <ul class="menu">
+                <li><a href="#">Home</a></li>
+                <li><a class="active" href="#">Shop</a></li>
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Contact us</a></li>
+            </ul>
+
+            <div class="icons">
+                <i class="fa-regular fa-user"></i>
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+        </div>
+
+        <!-- PAGE TITLE -->
+        <h1 class="shop-title">cart</h1>
+
+    </section>
+<div style="display: flex; flex-direction: column; align-items: center; margin-top: 50px;">  
+
+    <% let carttotal = 0; %>
+
+    <table border="1" width="90%" style="margin: auto;">
+        <thead>
+            <tr>
+                <td>Image</td>
+                <td>Product</td>
+                <td>Price</td>
+                <td>Quantity</td>
+                <td>Subtotal</td>
+                <td>Remove</td>
+
+            </tr>
+        </thead>
+
+        <tbody>
+        <% userdata1.forEach(function(item, index) { 
+            const price = Number(item.price) || 0;
+            const quantity = Number(item.quantity) || 0;
+            const Subtotal = price * quantity;
+            carttotal += Subtotal;
+        %>
+
+            <tr>
+                <td><img src="<%= item.image %>" width="50"></td>
+                <td><%= item.product %></td>
+
+                <td>$<span id="price-<%= index %>">
+                    <%= price.toFixed(2) %>
+                </span></td>
+
+                <td>
+                    <button onclick="changeQuantity(<%= index %>, -1)">-</button>
+                    <input type="text" id="quantity-<%= index %>" value="<%= quantity %>" readonly style="width: 45px;">
+                    <button onclick="changeQuantity(<%= index %>, 1)">+</button>
+                </td> 
+
+                <td>$<span id="subtotal-<%= index %>">
+                    <%= Subtotal.toFixed(2) %>
+                </span></td>
+
+                                <td>
+                    <form action="/remove-item" method="POST">
+                        <input type="hidden" name="id" value="<%= item._id %>">
+                        <button type="submit" style="background:rgb(14, 13, 13);color:white;border:none;padding:5px 10px;cursor:pointer;">
+                            Remove
+                        </button>
+                    </form>
+                </td>
+            </tr>
+
+        <% }); %>
+        </tbody>
+    </table>
+
+    <div style="margin-top: 20px;">
+        <h3>Total: $<span id="total"><%= carttotal.toFixed(2) %></span></h3>
+    </div>
+
+    <div>  <td><button type="submit" style="height: 30px; width: 70px; color: white; background-color: black; border-radius: 5px; margin-top: 20px;">
+        <a href="useraddress">submit</a></button></td>
+</div>
+</div>
+
+<!-- 
+<script>
+function updateTotal() {
+  let total = 0;
+  const subtotals = document.querySelectorAll('[id^="subtotal-"]');
+  subtotals.forEach(el => {
+    total += parseFloat(el.innerText);
+  });
+  document.getElementById('total').innerText = total.toFixed(2);
+}
+updateTotal();
+</script> -->
+
+<script>
+function changeQuantity(index, change) {
+    let qtyInput = document.getElementById(`quantity-${index}`);
+    let price = parseFloat(document.getElementById(`price-${index}`).innerText);
+
+    let currentQty = parseInt(qtyInput.value);
+
+    // Apply change (+1 or -1)
+    let newQty = currentQty + change;
+
+    // ❗ Prevent quantity below 1
+    if (newQty < 1) {
+        newQty = 1;
+    }
+
+    // Update quantity box
+    qtyInput.value = newQty;
+
+    // Update subtotal
+    let newSubtotal = price * newQty;
+    document.getElementById(`subtotal-${index}`).innerText = newSubtotal.toFixed(2);
+
+    // Update total
+    updateTotal();
+}
+
+function updateTotal() {
+    let total = 0;
+    const subtotals = document.querySelectorAll('[id^="subtotal-"]');
+
+    subtotals.forEach(el => {
+        total += parseFloat(el.innerText);
+    });
+
+    document.getElementById("total").innerText = total.toFixed(2);
+}
+
+// Call once on page load
+updateTotal();
+</script>
+
+
+
+
+
+
+
+
+    
+    <div class="eghfurni">
+        <h4>Furni .</h4>
+    </div>
+
+    <div class="last">
+        <div class="last1">
+            <p>Donec facilisis quam ut purus rutrum lobortis.</p>
+            <p style="margin-top: 10px;"> Donec vitae odio quis nisl dapibus malesuada. </p>
+            <p style="margin-top: 10px;"> Nullam ac aliquet velit. Aliquam vulputate velit </p>
+            <p style="margin-top: 10px;"> imperdiet dolor tempor tristique. Pellentesque </p>
+            <p style="margin-top: 10px;"> habitant</p>
+        </div>
+        <div>
+            <p>About us</p>
+            <p>Services</p>
+            <p>Blog</p>
+            <p>Contact us</p>
+        </div>
+        <div>
+            <p>Support</p>
+            <p>Knowledge base</p>
+            <p>Live chat</p>
+        </div>
+        <div>
+            <p>Jobs</p>
+            <p>Our team</p>
+            <p>Leadership</p>
+            <p>Privacy Policy</p>
+        </div>
+        <div>
+            <p>Nordic Chair</p>
+            <p>Kruzo Aero</p>
+            <p>Ergonomic Chair</p>
+
+        </div>
+    </div>
+    <div>
+        <div><i class="fa fa-facebook" aria-hidden="true"></i>
+</div>
+        <div>
+            <i class="fa fa-twitter" aria-hidden="true"></i>
+        </div>
+        <div>
+            <i class="fa fa-instagram" aria-hidden="true"></i>
+
+        </div>
+        <div>
+            <i class="fa fa-linkedin-square" aria-hidden="true"></i>
+
+        </div>
+    </div>
+
+</body>
+</html>

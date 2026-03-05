@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<table border="1" cellspacing="0" cellpadding="10">
+<thead>
+    <tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Detail</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+</thead>
+
+<tbody>
+   <% if (userdata1 && userdata1.length > 0) { %>
+
+      <% userdata1.forEach(function(admin, index) { %>
+        <tr>
+
+            <td>
+                <img src="/upload/<%= admin.image.filename %>" width="60">
+            </td>
+
+            <td><%= admin.product %></td>
+
+            <td>$ <%= admin.price %></td>
+
+            <td><%= admin.deatail %></td>
+
+<td>
+  <a href="/admin/update/<%= admin._id %>">Edit</a>
+</td>
+
+<td>
+  <a href="/admin/delete/<%= admin._id %>">Delete</a>
+</td>
+
+        </tr>
+      <% }) %>
+
+   <% } else { %>
+      <tr><td colspan="6">No Products Found</td></tr>
+   <% } %>
+</tbody>
+</table>
+
+<!-- <script>
+function changeQuantity(index, change) {
+    let qtyInput = document.getElementById(`quantity-${index}`);
+    let price = parseFloat(document.getElementById(`price-${index}`).innerText);
+
+    let currentQty = parseInt(qtyInput.value);
+
+    // Apply change (+1 or -1)
+    let newQty = currentQty + change;
+
+    // ❗ Prevent quantity below 1
+    if (newQty < 1) {
+        newQty = 1;
+    }
+
+    // Update quantity box
+    qtyInput.value = newQty;
+
+    // Update subtotal
+    let newSubtotal = price * newQty;
+    document.getElementById(`subtotal-${index}`).innerText = newSubtotal.toFixed(2);
+
+    // Update total
+    updateTotal();
+}
+
+function updateTotal() {
+    let total = 0;
+    const subtotals = document.querySelectorAll('[id^="subtotal-"]');
+
+    subtotals.forEach(el => {
+        total += parseFloat(el.innerText);
+    });
+
+    document.getElementById("total").innerText = total.toFixed(2);
+}
+
+// Call once on page load
+updateTotal();
+</script> -->
+
+
+
+
+</body>
+</html>

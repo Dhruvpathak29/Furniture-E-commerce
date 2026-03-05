@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+            <link rel="stylesheet" href="/stylesheets/font-awesome-4.7.0/css/font-awesome.min.css">
+        <link rel="stylesheet" href="stylesheets/shop.css">
+        <link rel="stylesheet" href="stylesheets/home.css">
+
+</head>
+<body>
+  <section class="top-section">
+
+        <!-- NAVBAR -->
+        <div class="navbar">
+            <div class="logo">Furni.</div>
+
+            <ul class="menu">
+                <li><a href="/home">Home</a></li>
+                <li><a class="active" href="#">Shop</a></li>
+                <li><a href="/aboutus">About us</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="/contactus">Contact us</a></li>
+                 <form action="/search" method="get">              
+                      <input type="text" style="width: 100px; margin-left: 10px; border: none; text-align: center;" placeholder="Search" name="q" >
+            </form>
+
+            </ul>
+
+            <div class="icons">
+                <i class="fa-regular fa-user"></i>
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+        </div>
+
+        <!-- PAGE TITLE -->
+        <h1 class="shop-title">Shop</h1>
+
+    </section>
+
+    <div style="display: flex;">
+         <div id="Nordic">
+            <form action="cart" method="post">
+                    <img src="images/product-1.png" alt="" style="height: 250px; margin-top: 110px;">
+                    <h3>Nordic Chair</h3>
+                    <strong style="margin-top: 10PX;">$50.00</strong><br>
+                    <button type="submit"  class="norbutt">Add To Cart</button>
+
+                    <input type="hidden" name="product" value="Nordic Chair">
+    <input type="hidden" name="price" value="$50.00">
+    <input type="hidden" name="quantity" value="1">
+        <input type="hidden" name="image" value="images/product-1.png">
+
+            </form>
+        </div>
+        <div id="Kruzo">
+            <form action="cart" method="post">
+                <img src="images/product-2.png" alt="" style="height: 250px; margin-top: 110px;">
+                <h3>Kruzo Aero Chair</h3>
+                <strong>$78.00</strong><br>
+                <button type="submit" class="kruzobutt">Add To Cart</button>
+
+                <input type="hidden" name="product" value="Kruzo Aero Chair">
+    <input type="hidden" name="price" value="$78.00">
+    <input type="hidden" name="quantity" value="1">
+        <input type="hidden" name="image" value="images/product-2.png">
+
+            </form>
+        </div>
+        <div id="Ergonomic">
+            <form action="cart" method="post">
+                <img src="images/product-3.png" alt="" style="height: 250px; margin-top: 110px;">
+                <h3>Ergonomic Chair</h3>
+                <strong>$43.00</strong><br>
+                <button type="submit" class="ergobutt">Add To Cart</button>
+                <input type="hidden" name="product" value="Ergonomic Chair">
+    <input type="hidden" name="price" value="$43.00">
+    <input type="hidden" name="quantity" value="1">
+        <input type="hidden" name="image" value="images/product-3.png">
+
+            </form>
+        </div>
+
+        <div id="Ergonomic">
+            <form action="cart" method="post">
+                <img src="images/sofa.png" alt="" style="height: 250px; margin-top: 110px;">
+                <h3>green sofa</h3>
+                <strong>$60.00</strong><br>
+                <button type="submit" class="ergobutt">Add To Cart</button>
+
+                <input type="hidden" name="product" value="green sofa">
+    <input type="hidden" name="price" value="$60.00">
+    <input type="hidden" name="quantity" value="1">
+        <input type="hidden" name="image" value="images/sofa.png">
+
+            </form>
+        </div>
+
+
+           </div>
+
+          
+  <!-- <div class="product-grid">
+ <form action="cart" method="post">
+<% if (userdata1 && userdata1.length > 0) { %>
+
+    <% userdata1.forEach(function(admin, index) { %>
+
+        <div class="product-card">
+            
+            <img src="/upload/<%= admin.image.filename %>">
+
+            <h3><%= admin.product %></h3>
+
+            <strong>$ <%= admin.price %></strong>
+
+            <form action="/addtocart" method="post">
+                <input type="hidden" name="productId" value="<%= admin._id %>">
+                <button class="add-btn">Add To Cart</button>
+            </form>
+
+
+              <input type="hidden" name="product" value="">
+    <input type="hidden" name="price" value="">
+    <!-- <input type="hidden" name="quantity" value="1"> -->
+        <!-- <input type="hidden" name="image" value="">
+
+        </div>
+
+    <% }) %>
+
+<% } else { %>
+    <p>No Products Found</p>
+<% } %>
+</form>
+</div> --> -->
+
+<div class="product-grid">
+
+<% if (userdata1 && userdata1.length > 0) { %>
+
+    <% userdata1.forEach(function(admin, index) { %>
+
+        <div class="product-card">
+            
+            <img src="/upload/<%= admin.image.filename %>">
+
+            <h3><%= admin.product %></h3>
+
+            <strong>$ <%= admin.price %></strong>
+
+            <form action="cart" method="post">
+                <input type="hidden" name="productId" value="<%= admin._id %>">
+                <button class="add-btn">Add To Cart</button>
+
+                  <input type="hidden" name="product" value="<%= admin.product %>">
+                    <input type="hidden" name="price" value="$ <%= admin.price %>">
+                    <!-- <input type="hidden" name="quantity" value="1"> -->
+                     <input type="hidden" name="image" value="/upload/<%= admin.image.filename %>">
+
+            </form>
+
+        </div>
+
+    <% }) %>
+
+<% } else { %>
+    <p>No Products Found</p>
+<% } %>
+
+</div>
+
+
+    <div class="eghfurni">
+        <h4>Furni .</h4>
+    </div>
+
+    <div class="last">
+        <div class="last1">
+            <p>Donec facilisis quam ut purus rutrum lobortis.</p>
+            <p style="margin-top: 10px;"> Donec vitae odio quis nisl dapibus malesuada. </p>
+            <p style="margin-top: 10px;"> Nullam ac aliquet velit. Aliquam vulputate velit </p>
+            <p style="margin-top: 10px;"> imperdiet dolor tempor tristique. Pellentesque </p>
+            <p style="margin-top: 10px;"> habitant</p>
+        </div>
+        <div style="margin-left: 120px; color:  rgb(100, 99, 99);">
+            <p style="margin-top: 20px;">About us</p>
+            <p style="margin-top: 5px;">Services</p>
+            <p style="margin-top: 5px;">Blog</p>
+            <p style="margin-top: 5px;">Contact us</p>
+        </div>
+        <div style="margin-left: 30px; color:  rgb(100, 99, 99);">
+            <p style="margin-top: 20px;">Support</p>
+            <p style="margin-top: 5px;">Knowledge base</p>
+            <p style="margin-top: 5px;">Live chat</p>
+        </div>
+        <div style="margin-left: 30px;color:  rgb(100, 99, 99);">
+            <p style="margin-top: 20px;">Jobs</p>
+            <p style="margin-top: 5px;">Our team</p>
+            <p style="margin-top: 5px;">Leadership</p>
+            <p style="margin-top: 5px;">Privacy Policy</p>
+        </div>
+        <div style="margin-left:30px; color:  rgb(100, 99, 99);">
+            <p style="margin-top: 20px;">Nordic Chair</p>
+            <p style="margin-top: 5px;">Kruzo Aero</p>
+            <p style="margin-top: 5px;">Ergonomic Chair</p>
+
+        </div>
+    </div>
+    <div style="display: flex; margin-top: 50px; margin-left: 100px;">
+        <div><i class="fa fa-facebook" aria-hidden="true" style="font-size: xx-large;"></i>
+</div>
+        <div>
+            <i class="fa fa-twitter" aria-hidden="true" style="font-size: xx-large; margin-left: 20px;"></i>
+        </div>
+        <div>
+            <i class="fa fa-instagram" aria-hidden="true" style="font-size: xx-large; margin-left: 20px;"></i>
+
+        </div>
+        <div>
+            <i class="fa fa-linkedin-square" aria-hidden="true" style="font-size: xx-large; margin-left: 20px;"></i>
+
+        </div>
+    </div>
+</body>
+</html> 
