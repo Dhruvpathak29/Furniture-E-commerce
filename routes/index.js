@@ -99,7 +99,28 @@ router.post("/logg", async (req, res) => {
     }
 
 
-  // bcrypt.compare expects both args as string
+ //regitration form
+
+     router.post('/regitrater',(req,res)=>
+ {
+
+    var regidata = {
+       fullName : req.body.fullName,
+      mobile : req.body.mobile,
+       Email : req.body.Email,
+      state : req.body.state,
+      city : req.body.city,
+       Password : req.body.Password,
+      
+     }
+    
+    var result = new  addressModel(regidata);
+     result.save();
+     res.redirect('/payment');
+    })
+
+
+  // bcrypt.compare expects both args as string login
   const isMatch = await bcrypt.compare(password, user.password); 
   if (!isMatch)
     {
